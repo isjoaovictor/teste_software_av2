@@ -1,12 +1,17 @@
 import { useState } from "react";
 import "./App.css";
 
+type ChatMessage = {
+  role: "user" | "agent";
+  text: string;
+};
+
 const API_URL = "http://localhost:3001";
 
 function App() {
   const [message, setMessage] = useState("");
-  const [chat, setChat] = useState([]);
-  const [sessionId, setSessionId] = useState(null);
+  const [chat, setChat] = useState<ChatMessage[]>([]);
+  const [sessionId, setSessionId] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
 
   const sendMessage = async () => {
